@@ -1,4 +1,5 @@
 import Animate from "../../../components/animate/animate";
+import content from "../../../content/content.json";
 
 interface Skill {
   skill: string;
@@ -14,7 +15,7 @@ function SkillCard({ skill, logo }: Skill) {
     >
       <img
         src={logo}
-        alt='image'
+        alt={content.skills_image_alt}
         className='h-[90%] w-full rounded-xl object-contain p-3'
       />
       <div className='h-[10%] text-center'>

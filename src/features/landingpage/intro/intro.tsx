@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import Animate from "../../../components/animate/animate";
 import { Animation } from "../../../config/animationConfig";
 import React from "react";
+import content from "../../../content/content.json";
 
 function Intro() {
   const [isLoading, setIsLoading] = React.useState(false);
@@ -20,13 +21,13 @@ function Intro() {
       <Animate
       >
         <p className="boldText">
-          I am
+          {content.intro_greeting}
           <br />
           <span className=" text-5xl font-medium text-secondary sm:text-6xl md:text-8xl">
-            Prashanith
+            {content.intro_name}
           </span>
           <br />
-          <span>Software Developer</span>
+          <span>{content.intro_role}</span>
         </p>
         {/* <p className="mt-10 text-lg font-medium">I call myself DEV007</p> */}
         <div className="mt-10 flex flex-wrap items-center justify-start gap-2">
@@ -46,7 +47,7 @@ function Intro() {
                 className=" object-contain"
               />
             ) : (
-              <p>RESUME</p>
+              <p>{content.intro_resume_button}</p>
             )}
           </button>
           <button
@@ -61,7 +62,7 @@ function Intro() {
                 className=" object-contain"
               />
             ) : (
-              <p>BUY ME A COFFEE</p>
+              <p>{content.intro_coffee_button}</p>
             )}
           </button>
         </div>

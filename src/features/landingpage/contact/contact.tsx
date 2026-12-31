@@ -5,6 +5,7 @@ import { db } from "../../../firebase";
 import { addDoc, collection } from "firebase/firestore";
 import { motion } from "framer-motion";
 import { Animation } from "../../../config/animationConfig";
+import content from "../../../content/content.json";
 
 function Contact() {
   const [loading, setLoading] = useState<boolean>(false);
@@ -17,12 +18,12 @@ function Contact() {
     mobile: string;
     message: string;
   }) {
-    setDesc("Submitting Your Details");
+    setDesc(content.contact_status_submitting);
     setShowDialog(true);
     setLoading(true);
     try {
       await addDoc(collection(db, "requests"), values);
-      setDesc("Details Submitted Successfully");
+      setDesc(content.contact_status_success);
       setLoading(false);
       setTimeout(() => {
         setShowDialog(false);
@@ -30,7 +31,7 @@ function Contact() {
     } catch (error) {
       console.log(error);
 
-      setDesc("Unknown Error Occured, Try Again Later");
+      setDesc(content.contact_status_error);
       setLoading(false);
     } finally {
       formik.resetForm();
@@ -52,7 +53,7 @@ function Contact() {
       className='pagePadding flex items-center justify-center bg-opacity-50 bg-bgContact bg-center bg-no-repeat py-16 sm:py-28'
     >
       <Dialog
-        title={"Alert"}
+        title={content.contact_dialog_title}
         description={desc}
         showLoader={true}
         isLoading={loading}
@@ -67,7 +68,7 @@ function Contact() {
             <span className='inline-block h-4 w-4 rounded-full bg-red-500'></span>
             <span className='inline-block h-4 w-4 rounded-full bg-green-500'></span>
           </div>
-          <p className='absolute self-center '>Contact Me</p>
+          <p className='absolute self-center '>{content.contact_title}</p>
         </div>
         <div className='glass-card flex flex-col items-stretch gap-y-5 rounded-b-2xl rounded-t-none p-6 py-8 sm:px-8'>
           <motion.input
@@ -76,7 +77,7 @@ function Contact() {
             transition={{ duration: Animation.delay }}
             id='name'
             name='name'
-            placeholder='Name'
+            placeholder={content.contact_form_name_placeholder}
             type='text'
             onChange={formik.handleChange}
             value={formik.values.name}
@@ -89,7 +90,7 @@ function Contact() {
             id='email'
             name='email'
             type='email'
-            placeholder='Email'
+            placeholder={content.contact_form_email_placeholder}
             onChange={formik.handleChange}
             className='glass-card p-6'
             value={formik.values.email}
@@ -102,7 +103,7 @@ function Contact() {
             id='mobile'
             name='mobile'
             type='mobile'
-            placeholder='Mobile Number'
+            placeholder={content.contact_form_mobile_placeholder}
             onChange={formik.handleChange}
             className='glass-card p-6'
             value={formik.values.mobile}
@@ -116,7 +117,7 @@ function Contact() {
             name='message'
             value={formik.values.message}
             onChange={formik.handleChange}
-            placeholder='Message'
+            placeholder={content.contact_form_message_placeholder}
             className='glass-card px-6 py-3'
             rows={10}
           />
@@ -129,7 +130,7 @@ function Contact() {
             className='normalBtn glass-card mt-4'
             onClick={() => formik.handleSubmit()}
           >
-            Submit
+            {content.contact_form_submit_button}
           </motion.button>
         </div>
       </div>

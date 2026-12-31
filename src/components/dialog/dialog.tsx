@@ -1,4 +1,5 @@
 import React from "react";
+import content from "../../content/content.json";
 
 interface IDialogProps {
   title: string;
@@ -46,7 +47,7 @@ function Dialog({
               setShowDialog(false);
             }}
           >
-            YAY
+            {content.dialog_confirm_button}
           </button>
         )}
       </div>
