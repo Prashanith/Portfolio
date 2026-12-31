@@ -1,10 +1,14 @@
 @import "https://unpkg.com/open-props";
-@import "https://unpkg.com/open-props/normalize.min.css";
+@import "https://unpkg.com/open-props/normalize.min.css" layer(base);
 @import url("https://fonts.googleapis.com/css2?family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+@import "tailwindcss";
+@config "../tailwind.config.js";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@utility app-font {
+  font-family: "Ubuntu Mono", monospace;
+  font-weight: 400;
+  font-style: normal;
+}
 
 @layer components {
   .outlinedBtn {
@@ -69,11 +73,6 @@
   -webkit-text-size-adjust: 100%;
 }
 
-.app-font {
-  font-family: "Ubuntu Mono", monospace;
-  font-weight: 400;
-  font-style: normal;
-}
 
 ::-webkit-scrollbar-track {
   -webkit-box-shadow: none;
