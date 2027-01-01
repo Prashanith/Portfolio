@@ -27,7 +27,7 @@ queries, and returns a "grounded result" whose Search Suggestions and sources
   `{ googleSearch: {} }` on Web. No other request changes are needed.
 - **The model decides**: providing the tool does not force a search. If the
   model answers without searching, the response has no `groundingMetadata` and
-  is *not* a grounded result.
+  is _not_ a grounded result.
 - **What comes back**: a grounded result's candidate carries a
   `groundingMetadata` object with:
   - `webSearchQueries` — the queries the model sent to Google Search (useful for
@@ -53,36 +53,56 @@ A trimmed grounded result looks like this:
 
 ```json
 {
-  "candidates": [{
-    "content": {
-      "parts": [{ "text": "Spain won Euro 2024, defeating England 2-1 ..." }],
-      "role": "model"
-    },
-    "groundingMetadata": {
-      "webSearchQueries": ["UEFA Euro 2024 winner", "who won euro 2024"],
-      "searchEntryPoint": {
-        "renderedContent": "<!-- HTML and CSS for the search widget -->"
+  "candidates": [
+    {
+      "content": {
+        "parts": [{ "text": "Spain won Euro 2024, defeating England 2-1 ..." }],
+        "role": "model"
       },
-      "groundingChunks": [
-        { "web": { "uri": "https://vertexaisearch.cloud.google.com.....",
-                   "title": "aljazeera.com" } },
-        { "web": { "uri": "https://vertexaisearch.cloud.google.com.....",
-                   "title": "uefa.com" } }
-      ],
-      "groundingSupports": [
-        { "segment": { "startIndex": 0, "endIndex": 85,
-                       "text": "Spain won Euro 2024, defeatin..." },
-          "groundingChunkIndices": [0] },
-        { "segment": { "startIndex": 86, "endIndex": 210,
-                       "text": "This victory marks Spain's..." },
-          "groundingChunkIndices": [0, 1] }
-      ]
+      "groundingMetadata": {
+        "webSearchQueries": ["UEFA Euro 2024 winner", "who won euro 2024"],
+        "searchEntryPoint": {
+          "renderedContent": "<!-- HTML and CSS for the search widget -->"
+        },
+        "groundingChunks": [
+          {
+            "web": {
+              "uri": "https://vertexaisearch.cloud.google.com.....",
+              "title": "aljazeera.com"
+            }
+          },
+          {
+            "web": {
+              "uri": "https://vertexaisearch.cloud.google.com.....",
+              "title": "uefa.com"
+            }
+          }
+        ],
+        "groundingSupports": [
+          {
+            "segment": {
+              "startIndex": 0,
+              "endIndex": 85,
+              "text": "Spain won Euro 2024, defeatin..."
+            },
+            "groundingChunkIndices": [0]
+          },
+          {
+            "segment": {
+              "startIndex": 86,
+              "endIndex": 210,
+              "text": "This victory marks Spain's..."
+            },
+            "groundingChunkIndices": [0, 1]
+          }
+        ]
+      }
     }
-  }]
+  ]
 }
 ```
 
-The platform samples below are the *generalized* pattern from the official
+The platform samples below are the _generalized_ pattern from the official
 guide: create the model with the search tool, generate, read the text, then read
 `groundingMetadata` and surface both the Search Suggestions and the sources. It
 is your responsibility to make the final UI compliant.
@@ -229,7 +249,7 @@ import { getGenerativeModel } from "firebase/ai";
 const model = getGenerativeModel(ai, {
   model: "<latest_supported_model>",
   // Provide Google Search as a tool that the model can use to generate its response
-  tools: [{ googleSearch: {} }]
+  tools: [{ googleSearch: {} }],
 });
 
 const result = await model.generateContent("Who won the euro 2024?");
@@ -251,8 +271,8 @@ if (renderedContent) {
 const groundingChunks = groundingMetadata?.groundingChunks;
 if (groundingChunks) {
   for (const chunk of groundingChunks) {
-    const title = chunk.web?.title;  // for example, "uefa.com"
-    const uri = chunk.web?.uri;  // for example, "https://vertexaisearch.cloud.google.com..."
+    const title = chunk.web?.title; // for example, "uefa.com"
+    const uri = chunk.web?.uri; // for example, "https://vertexaisearch.cloud.google.com..."
     // TODO(developer): show sources in the UI
   }
 }

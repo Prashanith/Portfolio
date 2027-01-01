@@ -43,11 +43,11 @@ implementing Firebase integration:
   client-to-server token passing (Service Worker request interception and
   `onIdTokenChanged` cookie sync).
 
-*Note: For unlisted frameworks (e.g., SvelteKit, Nuxt), read
+_Note: For unlisted frameworks (e.g., SvelteKit, Nuxt), read
 [references/nextjs.md](references/nextjs.md) and adapt `headers()`/`cookies()`
-to that framework's per-request `event`/`request` object.*
+to that framework's per-request `event`/`request` object._
 
-______________________________________________________________________
+---
 
 ## Core Principles
 

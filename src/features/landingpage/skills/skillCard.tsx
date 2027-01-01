@@ -10,7 +10,7 @@ function SkillCard({ skill, logo }: Skill) {
   return (
     <Animate
       className="glass-card carousel-item relative z-10 my-10 flex aspect-square h-28 flex-col items-center justify-center rounded-2xl border-[1pt]
-       bg-bgTheme p-8 shadow-sm transition-all duration-150 hover:scale-105 hover:shadow-tertiary 
+       p-8 shadow-sm transition-all duration-150 hover:scale-105 hover:shadow-tertiary 
        sm:h-32 md:h-36 lg:h-40 xl:h-44 2xl:h-48"
     >
       <img

@@ -8,7 +8,7 @@ import Skills from "./skills/skills";
 
 function LandingPage() {
   return (
-    <div className="bg-bgTheme bg-fixed bg-left">
+    <div className="bg-primary text-tertiary">
       <NavBar />
       <Intro />
       <About />

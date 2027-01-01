@@ -277,7 +277,8 @@ const model = getGenerativeModel(ai, {
 });
 
 // Provide a text prompt instructing the model to generate an image
-const prompt = 'Generate an image of the Eiffel Tower with fireworks in the background.';
+const prompt =
+  "Generate an image of the Eiffel Tower with fireworks in the background.";
 
 // To generate an image, call `generateContent` with the text input
 const result = await model.generateContent(prompt);
@@ -290,7 +291,7 @@ try {
     console.log(image.mimeType, image.data);
   }
 } catch (err) {
-  console.error('Prompt or candidate was blocked:', err);
+  console.error("Prompt or candidate was blocked:", err);
 }
 ```
 
@@ -304,7 +305,7 @@ the same image-generation-capable `model`:
 async function fileToGenerativePart(file) {
   const base64EncodedDataPromise = new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onloadend = () => resolve(String(reader.result).split(',')[1]);
+    reader.onloadend = () => resolve(String(reader.result).split(",")[1]);
     reader.onerror = reject;
     reader.readAsDataURL(file);
   });
@@ -331,7 +332,7 @@ try {
     console.log(image.mimeType, image.data);
   }
 } catch (err) {
-  console.error('Prompt or candidate was blocked:', err);
+  console.error("Prompt or candidate was blocked:", err);
 }
 ```
 

@@ -6,7 +6,7 @@ guide for full details.
 
 The Gemini API returns unstructured text by default. When your app needs to
 parse the response (render it in a list, store it, hand it to another step),
-define a *response schema* and set the response MIME type to `application/json`
+define a _response schema_ and set the response MIME type to `application/json`
 so the model always returns JSON that conforms to the schema. This is sometimes
 called "JSON mode" or "controlled generation". It works with text-only prompts
 and with multimodal requests (images, audio, video, PDF input), and the same
@@ -229,8 +229,8 @@ const jsonModel = getGenerativeModel(ai, {
   generationConfig: {
     responseMimeType: "application/json",
     // Optional: Define a schema
-    responseSchema: jsonSchema
-  }
+    responseSchema: jsonSchema,
+  },
 });
 
 async function getJsonData(prompt) {
@@ -239,7 +239,7 @@ async function getJsonData(prompt) {
 }
 
 const data = await getJsonData(
-  "For use in a children's card game, generate 10 animal-based characters."
+  "For use in a children's card game, generate 10 animal-based characters.",
 );
 console.log(data.characters);
 ```

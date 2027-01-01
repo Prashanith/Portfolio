@@ -29,7 +29,6 @@ skill). Then, initialize the AI Logic service as below:
 import { initializeApp } from "firebase/app";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "firebase/ai";
 
-
 // If running in Firebase App Hosting, you can skip Firebase Config and instead use:
 // const app = initializeApp();
 
@@ -126,7 +125,10 @@ dead-code-eliminate it in production:
 > gitignored `.env.development.local` file gated behind a dev-mode check.
 
 ```javascript
-import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "firebase/app-check";
+import {
+  initializeAppCheck,
+  ReCaptchaEnterpriseProvider,
+} from "firebase/app-check";
 
 // Browser only: reCAPTCHA (and `self`) are unavailable during server rendering.
 if (typeof window !== "undefined") {

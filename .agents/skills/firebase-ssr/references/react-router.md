@@ -340,7 +340,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 export default function App({ loaderData }: Route.ComponentProps) {
   const [user, setUser] = useState<SerializableUser | null>(
-    loaderData.initialUser
+    loaderData.initialUser,
   );
 
   useEffect(() => {
@@ -391,7 +391,7 @@ export default function PostsRoute({ loaderData }: Route.ComponentProps) {
   const { serializedSnapshot } = loaderData;
   const clientDb = getFirestore(app);
   const [snapshot, setSnapshot] = useState<QuerySnapshot>(() =>
-    querySnapshotFromJSON(clientDb, serializedSnapshot)
+    querySnapshotFromJSON(clientDb, serializedSnapshot),
   );
 
   useEffect(() => {
@@ -400,7 +400,7 @@ export default function PostsRoute({ loaderData }: Route.ComponentProps) {
       clientDb,
       serializedSnapshot,
       (nextSnapshot: QuerySnapshot) => setSnapshot(nextSnapshot),
-      (err) => console.error("Firestore resume error:", err)
+      (err) => console.error("Firestore resume error:", err),
     );
   }, [clientDb, serializedSnapshot]);
 

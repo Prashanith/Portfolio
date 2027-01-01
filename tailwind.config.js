@@ -6,13 +6,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: "#0F1035",
-        secondary: "#A50044",
-        tertiary: "#43A1D5",
+        primary: "#0C0A21",
+        secondary: "#4248D2",
+        tertiary: "#F1F5FF",
       },
       backgroundImage: {
         bgContact: "url('/bg/map.svg')",
-        bgTheme: "url('/bg/bg.jpeg')",
         bgSport: "url('/bg/sport.webp')",
         bgFrost: "url('/bg/frost.svg')",
       },

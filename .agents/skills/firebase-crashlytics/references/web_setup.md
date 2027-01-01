@@ -36,7 +36,7 @@ Important references:
 - **Permissions & Billing**: Cloud project **Owner** permissions (required to
   enable APIs and IAM roles) and **Blaze (pay-as-you-go)** billing enabled.
 
-______________________________________________________________________
+---
 
 ## 1. Configure Firebase / Cloud Project
 
@@ -68,7 +68,7 @@ provisions Cloud Logging with Log Analytics, and configures Crashlytics
 telemetry settings. (Pass `--location <LOCATION_ID>` if using a non-`global`
 Cloud Logging region.)
 
-______________________________________________________________________
+---
 
 ## 2. Install Packages, Core Exports & Initialize SDK
 
@@ -108,21 +108,20 @@ namespace:
 
 ```ts
 // src/lib/firebase.ts
-import { initializeApp, getApps, getApp } from '@firebase/app';
+import { initializeApp, getApps, getApp } from "@firebase/app";
 
 const firebaseConfig = {
-  apiKey: '<API_KEY>',
-  authDomain: '<AUTH_DOMAIN>',
-  projectId: '<PROJECT_ID>',
-  storageBucket: '<STORAGE_BUCKET>',
-  messagingSenderId: '<MESSAGING_SENDER_ID>',
-  appId: '<FIREBASE_APP_ID>',
+  apiKey: "<API_KEY>",
+  authDomain: "<AUTH_DOMAIN>",
+  projectId: "<PROJECT_ID>",
+  storageBucket: "<STORAGE_BUCKET>",
+  messagingSenderId: "<MESSAGING_SENDER_ID>",
+  appId: "<FIREBASE_APP_ID>",
 };
 
 // Guarantee singleton initialization across renders or module refreshes
-export const app = getApps().length === 0
-  ? initializeApp(firebaseConfig)
-  : getApp();
+export const app =
+  getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
 ```
 
 > [!WARNING] **Dual-Package Hazard: Never Mix `firebase/app` with
@@ -151,11 +150,11 @@ export const app = getApps().length === 0
 interfaces with explicit `type` imports:
 
 ```ts
-import { initializeApp, type FirebaseApp } from '@firebase/app';
-import { getCrashlytics, type Crashlytics } from '@firebase/crashlytics';
+import { initializeApp, type FirebaseApp } from "@firebase/app";
+import { getCrashlytics, type Crashlytics } from "@firebase/crashlytics";
 ```
 
-______________________________________________________________________
+---
 
 ## 3. Configure Automatic Error Capturing (Frameworks & Vanilla JS)
 
@@ -172,9 +171,9 @@ or `src/main.tsx`):
 
 ```tsx
 // src/App.tsx
-import React from 'react';
-import { FirebaseCrashlytics } from '@firebase/crashlytics/react';
-import { app } from './lib/firebase';
+import React from "react";
+import { FirebaseCrashlytics } from "@firebase/crashlytics/react";
+import { app } from "./lib/firebase";
 
 export default function App() {
   return (
@@ -204,12 +203,12 @@ route error boundaries and track parameterized route paths (e.g.,
 
 ```tsx
 // src/App.tsx
-import React from 'react';
-import { BrowserRouter, Route } from 'react-router-dom';
-import { CrashlyticsRoutes } from '@firebase/crashlytics/react-router';
-import { app } from './lib/firebase';
-import Home from './pages/Home';
-import Profile from './pages/Profile';
+import React from "react";
+import { BrowserRouter, Route } from "react-router-dom";
+import { CrashlyticsRoutes } from "@firebase/crashlytics/react-router";
+import { app } from "./lib/firebase";
+import Home from "./pages/Home";
+import Profile from "./pages/Profile";
 
 export default function App() {
   return (
@@ -234,8 +233,8 @@ before React hydration with zero changes to `layout.tsx`:
 
 ```ts
 // src/instrumentation-client.ts
-import { getCrashlytics } from '@firebase/crashlytics';
-import { app } from './lib/firebase';
+import { getCrashlytics } from "@firebase/crashlytics";
+import { app } from "./lib/firebase";
 
 getCrashlytics(app);
 ```
@@ -247,11 +246,11 @@ non-serializable, wrap `<FirebaseCrashlytics>` in a `'use client'` provider:
 
 ```tsx
 // src/components/CrashlyticsProvider.tsx
-'use client';
+"use client";
 
-import React from 'react';
-import { FirebaseCrashlytics } from '@firebase/crashlytics/react';
-import { app } from '../lib/firebase';
+import React from "react";
+import { FirebaseCrashlytics } from "@firebase/crashlytics/react";
+import { app } from "../lib/firebase";
 
 export function CrashlyticsProvider({
   children,
@@ -274,10 +273,10 @@ Then wrap your root layout (`src/app/layout.tsx`) with `<CrashlyticsProvider>`.
 Initialize `getCrashlytics(app)` and bind `recordError` inside `defaultOnCatch`:
 
 ```ts
-import { recordError, getCrashlytics } from '@firebase/crashlytics';
-import { app } from './lib/firebase';
-import { createRouter } from '@tanstack/react-router';
-import { routeTree } from './routeTree.gen';
+import { recordError, getCrashlytics } from "@firebase/crashlytics";
+import { app } from "./lib/firebase";
+import { createRouter } from "@tanstack/react-router";
+import { routeTree } from "./routeTree.gen";
 
 const crashlytics = getCrashlytics(app);
 
@@ -299,17 +298,14 @@ Add `provideCrashlytics(() => app)` to `providers` in `src/app/app.config.ts`:
 
 ```ts
 // src/app/app.config.ts
-import { ApplicationConfig } from '@angular/core';
-import { provideRouter } from '@angular/router';
-import { provideCrashlytics } from '@firebase/crashlytics/angular';
-import { app } from '../lib/firebase';
-import { routes } from './app.routes';
+import { ApplicationConfig } from "@angular/core";
+import { provideRouter } from "@angular/router";
+import { provideCrashlytics } from "@firebase/crashlytics/angular";
+import { app } from "../lib/firebase";
+import { routes } from "./app.routes";
 
 export const appConfig: ApplicationConfig = {
-  providers: [
-    provideRouter(routes),
-    provideCrashlytics(() => app),
-  ],
+  providers: [provideRouter(routes), provideCrashlytics(() => app)],
 };
 ```
 
@@ -319,8 +315,8 @@ Call `getCrashlytics(app)` once during client startup:
 
 ```ts
 // src/main.ts
-import { getCrashlytics } from '@firebase/crashlytics';
-import { app } from './lib/firebase';
+import { getCrashlytics } from "@firebase/crashlytics";
+import { app } from "./lib/firebase";
 
 export const crashlytics = getCrashlytics(app);
 ```
@@ -332,7 +328,7 @@ Note: Calling `getCrashlytics(app)` **automatically registers global `error` and
 `window.addEventListener('unhandledrejection', ...)` handlers unless you
 explicitly pass `{ captureUnhandledErrors: false }`.
 
-______________________________________________________________________
+---
 
 ## 4. Stack Trace De-obfuscation (Source Map Generation & Upload)
 
@@ -343,13 +339,13 @@ ______________________________________________________________________
 
   ```ts
   // vite.config.ts
-  import { defineConfig } from 'vite';
-  import react from '@vitejs/plugin-react';
+  import { defineConfig } from "vite";
+  import react from "@vitejs/plugin-react";
 
   export default defineConfig({
     plugins: [react()],
     resolve: {
-      dedupe: ['@firebase/app'],
+      dedupe: ["@firebase/app"],
     },
     build: {
       sourcemap: true, // or 'hidden' to omit sourceMappingURL comments
@@ -361,7 +357,7 @@ ______________________________________________________________________
 
   ```ts
   // next.config.ts
-  import type { NextConfig } from 'next';
+  import type { NextConfig } from "next";
 
   const nextConfig: NextConfig = {
     productionBrowserSourceMaps: true,
@@ -410,27 +406,33 @@ can automate this in `package.json`:
 Reference:
 [Get readable crash reports (Web)](https://firebase.google.com/docs/crashlytics/web/get-deobfuscated-reports).
 
-______________________________________________________________________
+---
 
 ## 5. Force a Test Crash, Verify & Troubleshoot
 
 1. Add a temporary on-demand crash trigger inside a user action handler (e.g., a
    button click):
    ```tsx
-   <button onClick={() => { throw new Error("Test Crash"); }}>Trigger Test Crash</button>
+   <button
+     onClick={() => {
+       throw new Error("Test Crash");
+     }}
+   >
+     Trigger Test Crash
+   </button>
    ```
    Or, to verify end-to-end transmission immediately without waiting for
    batching or page unload, call `recordError` followed by `await flush`:
    ```ts
-   import { recordError, flush, getCrashlytics } from '@firebase/crashlytics';
-   import { app, crashlyticsOptions } from './lib/firebase';
+   import { recordError, flush, getCrashlytics } from "@firebase/crashlytics";
+   import { app, crashlyticsOptions } from "./lib/firebase";
 
    async function triggerImmediateTestCrash() {
      // Reuse the same crashlyticsOptions used at init (or import a shared
      // crashlytics singleton) to avoid an options-mismatch runtime error.
      const crashlytics = getCrashlytics(app, crashlyticsOptions);
-     recordError(crashlytics, new Error('Crashlytics Web SDK Test Error'), {
-       priority: 'IMMEDIATE',
+     recordError(crashlytics, new Error("Crashlytics Web SDK Test Error"), {
+       priority: "IMMEDIATE",
        testEvent: true,
      });
      await flush(crashlytics);
@@ -472,7 +474,7 @@ Crashlytics telemetry is ingesting. Before declaring setup verified:
 Reference:
 [Test your implementation (Web)](https://firebase.google.com/docs/crashlytics/web/test-implementation).
 
-______________________________________________________________________
+---
 
 ## 6. Debugging with AI Agents
 
@@ -490,7 +492,7 @@ AI coding agents can assist with investigating web crashes:
   using web dimensions (`browser.platform`, `user_agent.*`). See
   [Web browser metadata](https://firebase.google.com/docs/crashlytics/cloud-logging-schema#browser-metadata).
 
-______________________________________________________________________
+---
 
 ## 7. Additional Configuration & References
 
@@ -512,7 +514,10 @@ passes identical options:
   getCrashlytics(app, crashlyticsOptions);
 
   // React / React Router:
-  <FirebaseCrashlytics firebaseApp={app} crashlyticsOptions={crashlyticsOptions} />
+  <FirebaseCrashlytics
+    firebaseApp={app}
+    crashlyticsOptions={crashlyticsOptions}
+  />;
   // Or: <CrashlyticsRoutes firebaseApp={app} crashlyticsOptions={crashlyticsOptions}>
   ```
 - **Next.js** (use `process.env.NEXT_PUBLIC_APP_VERSION`; `import.meta.env` is
@@ -527,19 +532,22 @@ passes identical options:
   getCrashlytics(app, crashlyticsOptions);
 
   // Next.js < 15.3 (src/components/CrashlyticsProvider.tsx):
-  <FirebaseCrashlytics firebaseApp={app} crashlyticsOptions={crashlyticsOptions} />
+  <FirebaseCrashlytics
+    firebaseApp={app}
+    crashlyticsOptions={crashlyticsOptions}
+  />;
   ```
 - **Angular**:
   ```ts
-  export const crashlyticsOptions = { appVersion: '1.0.0' };
+  export const crashlyticsOptions = { appVersion: "1.0.0" };
   provideCrashlytics(() => app, crashlyticsOptions);
   ```
 
 ### Programmatic Error Capturing & Force Flushing
 
 ```ts
-import { recordError, flush, getCrashlytics } from '@firebase/crashlytics';
-import { app, crashlyticsOptions } from './lib/firebase';
+import { recordError, flush, getCrashlytics } from "@firebase/crashlytics";
+import { app, crashlyticsOptions } from "./lib/firebase";
 
 // Reuse the same crashlyticsOptions used at initialization (or import an
 // already-initialized crashlytics singleton).
@@ -550,8 +558,8 @@ async function submitPaymentForm() {
     await processTransaction();
   } catch (error) {
     recordError(crashlytics, error, {
-      userTier: 'Premium Gold',
-      checkoutStage: 'BillingAddressVerification',
+      userTier: "Premium Gold",
+      checkoutStage: "BillingAddressVerification",
     });
     // Optional: force immediate upload before a reload/navigation
     await flush(crashlytics);

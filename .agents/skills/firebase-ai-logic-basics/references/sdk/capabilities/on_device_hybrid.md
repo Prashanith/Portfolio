@@ -206,7 +206,13 @@ on-device model can take several minutes; while a download is in progress,
 unsupported browsers or Node throw `API_NOT_ENABLED`):
 
 ```javascript
-import { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode, InferenceSource } from "firebase/ai";
+import {
+  getAI,
+  getGenerativeModel,
+  GoogleAIBackend,
+  InferenceMode,
+  InferenceSource,
+} from "firebase/ai";
 
 // Initialize the Gemini Developer API backend service.
 const ai = getAI(app, { backend: new GoogleAIBackend() });
@@ -218,15 +224,20 @@ const hybridModel = getGenerativeModel(ai, {
 // Call initializeDeviceModel() on or after an end-user interaction (e.g. button click)
 document.querySelector("#generate").addEventListener("click", async () => {
   await hybridModel.initializeDeviceModel((progress) => {
-    console.log(`On-device model download progress: ${Math.round(progress * 100)}%`);
+    console.log(
+      `On-device model download progress: ${Math.round(progress * 100)}%`,
+    );
   });
 
   const prompt = "Write a story about a magic backpack.";
   const result = await hybridModel.generateContent(prompt);
 
   // Compare with InferenceSource.ON_DEVICE ("on_device") or InferenceSource.IN_CLOUD ("in_cloud")
-  const usedOnDevice = result.response.inferenceSource === InferenceSource.ON_DEVICE;
-  console.log(`Source: ${result.response.inferenceSource} (onDevice=${usedOnDevice})`);
+  const usedOnDevice =
+    result.response.inferenceSource === InferenceSource.ON_DEVICE;
+  console.log(
+    `Source: ${result.response.inferenceSource} (onDevice=${usedOnDevice})`,
+  );
   console.log(result.response.text());
 });
 ```

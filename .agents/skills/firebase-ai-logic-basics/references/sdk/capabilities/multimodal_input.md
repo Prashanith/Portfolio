@@ -7,7 +7,7 @@ Multimodal input lets you send images, audio, video, and documents (PDF or plain
 text) together with a text prompt in a single request, so the model can caption,
 classify, answer questions about, transcribe, or summarize them. Multimodal
 input works with both `generateContent` and `generateContentStream`. Reach for
-it whenever the user's request involves *understanding* a file rather than
+it whenever the user's request involves _understanding_ a file rather than
 producing one (generating images is a separate capability). It works with the
 general-purpose Gemini models listed in the
 [models documentation](https://firebase.google.com/docs/ai-logic/models.md.txt).
@@ -41,7 +41,7 @@ consult the official guides:
 and
 [Analyze documents (like PDFs)](https://firebase.google.com/docs/ai-logic/analyze-documents.md.txt).
 
-Prompting tips: place a single file *before* the text prompt, and when sending
+Prompting tips: place a single file _before_ the text prompt, and when sending
 several images give each an index in the prompt (`image 1`, `image 2`, ...) so
 you and the model can refer to them.
 
@@ -192,7 +192,7 @@ const model = getGenerativeModel(ai, { model: "<latest_supported_model>" });
 async function fileToGenerativePart(file) {
   const base64EncodedDataPromise = new Promise((resolve, reject) => {
     const reader = new FileReader();
-    reader.onloadend = () => resolve(String(reader.result).split(',')[1]);
+    reader.onloadend = () => resolve(String(reader.result).split(",")[1]);
     reader.onerror = reject;
     reader.readAsDataURL(file);
   });
@@ -218,7 +218,10 @@ the MIME type from `file.type`. If you already hold base64 data, build the part
 directly with an explicit MIME type:
 
 ```javascript
-const pdfPart = { type: "inlineData", inlineData: { data: base64Pdf, mimeType: "application/pdf" } };
+const pdfPart = {
+  type: "inlineData",
+  inlineData: { data: base64Pdf, mimeType: "application/pdf" },
+};
 const result = await model.generateContent([
   pdfPart,
   "Summarize the important results in this report.",

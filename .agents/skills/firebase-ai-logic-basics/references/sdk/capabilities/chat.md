@@ -146,7 +146,9 @@ const chat = model.startChat({
     },
     {
       role: "model",
-      parts: [{ type: "text", text: "Great to meet you. How can I help with code?" }],
+      parts: [
+        { type: "text", text: "Great to meet you. How can I help with code?" },
+      ],
     },
   ],
 });

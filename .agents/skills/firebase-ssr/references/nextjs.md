@@ -255,9 +255,7 @@ export type SerializableUser = Pick<
   "uid" | "email" | "displayName" | "photoURL"
 >;
 
-export function toSerializableUser(
-  user: User | null
-): SerializableUser | null {
+export function toSerializableUser(user: User | null): SerializableUser | null {
   if (!user) return null;
   return {
     uid: user.uid,
@@ -365,7 +363,7 @@ export default function PostList({
   serializedSnapshot: object;
 }) {
   const [snapshot, setSnapshot] = useState<QuerySnapshot>(() =>
-    querySnapshotFromJSON(db, serializedSnapshot)
+    querySnapshotFromJSON(db, serializedSnapshot),
   );
 
   useEffect(() => {
@@ -374,7 +372,7 @@ export default function PostList({
       db,
       serializedSnapshot,
       (nextSnapshot: QuerySnapshot) => setSnapshot(nextSnapshot),
-      (err) => console.error("Firestore resume error:", err)
+      (err) => console.error("Firestore resume error:", err),
     );
   }, [serializedSnapshot]);
 
@@ -415,7 +413,10 @@ export default async function MoviesPage() {
 "use client";
 import { useEffect, useState } from "react";
 import { subscribe, type SerializedRef } from "firebase/data-connect";
-import type { ListMoviesData, ListMoviesVariables } from "@dataconnect/generated";
+import type {
+  ListMoviesData,
+  ListMoviesVariables,
+} from "@dataconnect/generated";
 import "./firebaseClient"; // Initializes the default client FirebaseApp required by subscribe()
 
 export default function MoviesList({

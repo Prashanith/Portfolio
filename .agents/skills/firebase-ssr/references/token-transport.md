@@ -46,7 +46,7 @@ import { getAuth, getIdToken } from "firebase/auth";
 declare const self: ServiceWorkerGlobalScope;
 
 const serializedConfig = new URL(self.location.href).searchParams.get(
-  "firebaseConfig"
+  "firebaseConfig",
 );
 if (!serializedConfig) {
   throw new Error("Missing firebaseConfig query parameter.");
@@ -83,7 +83,7 @@ async function getFreshIdToken(): Promise<string | null> {
 
 async function fetchWithFirebaseTokens(
   req: Request,
-  clientId: string
+  clientId: string,
 ): Promise<Response> {
   // For non-navigation requests, verify the initiator is a controlled
   // same-origin client before attaching credentials.
@@ -215,7 +215,7 @@ Service Worker needs no hardcoded config:
 
 ```typescript
 const swUrl = `/auth-service-worker.js?firebaseConfig=${encodeURIComponent(
-  JSON.stringify(firebaseConfig)
+  JSON.stringify(firebaseConfig),
 )}`;
 navigator.serviceWorker?.register(swUrl);
 ```

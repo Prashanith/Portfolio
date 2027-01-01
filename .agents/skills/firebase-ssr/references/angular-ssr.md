@@ -113,7 +113,7 @@ export class UserService {
 
   // Rehydrate synchronously from TransferState when present in the browser
   readonly userSnap = signal<DocumentSnapshot | null>(
-    this.restoreFromTransferState()
+    this.restoreFromTransferState(),
   );
 
   private restoreFromTransferState(): DocumentSnapshot | null {
@@ -135,7 +135,7 @@ export class UserService {
     } else if (this.userSnap()?.id !== userId) {
       // Client navigation fallback when not already in TransferState
       const docSnap = await getDoc(
-        doc(getFirestore(clientApp), "users", userId)
+        doc(getFirestore(clientApp), "users", userId),
       );
       this.userSnap.set(docSnap.exists() ? docSnap : null);
     }
@@ -180,9 +180,7 @@ export class MenuService {
   private platformId = inject(PLATFORM_ID);
   private ssrContext = inject(FirebaseSSRService);
 
-  readonly menuItems = signal<MenuItem[]>(
-    this.transferState.get(MENU_KEY, [])
-  );
+  readonly menuItems = signal<MenuItem[]>(this.transferState.get(MENU_KEY, []));
 
   async fetchMenuFromSQLConnect() {
     if (isPlatformServer(this.platformId)) {
@@ -236,7 +234,7 @@ export class RealtimeService {
   private ssrContext = inject(FirebaseSSRService);
 
   readonly leaderboard = signal<ConfigState | null>(
-    this.transferState.get(RTDB_KEY, null)
+    this.transferState.get(RTDB_KEY, null),
   );
 
   async fetchLeaderboard() {
@@ -290,13 +288,15 @@ export class StorageService {
   async fetchUserAvatar() {
     if (isPlatformServer(this.platformId)) {
       const { app } = await this.ssrContext.initializeApp();
-      const url = await getDownloadURL(ref(getStorage(app), "users/me/avatar.png"));
+      const url = await getDownloadURL(
+        ref(getStorage(app), "users/me/avatar.png"),
+      );
 
       this.transferState.set(AVATAR_KEY, url);
       this.avatarUrl.set(url);
     } else if (!this.transferState.hasKey(AVATAR_KEY)) {
       const url = await getDownloadURL(
-        ref(getStorage(clientApp), "users/me/avatar.png")
+        ref(getStorage(clientApp), "users/me/avatar.png"),
       );
       this.avatarUrl.set(url);
     }
@@ -342,7 +342,7 @@ interface SubscriptionResult {
 }
 
 const SUB_STATUS_KEY = makeStateKey<SubscriptionStatus | null>(
-  "sub_status_state"
+  "sub_status_state",
 );
 
 @Injectable({ providedIn: "root" })
@@ -352,7 +352,7 @@ export class SubscriptionService {
   private ssrContext = inject(FirebaseSSRService);
 
   readonly subscriptionStatus = signal<SubscriptionStatus | null>(
-    this.transferState.get(SUB_STATUS_KEY, null)
+    this.transferState.get(SUB_STATUS_KEY, null),
   );
 
   async loadSubscriptionStatus() {
@@ -360,7 +360,7 @@ export class SubscriptionService {
       const { app } = await this.ssrContext.initializeApp();
       const getStatus = httpsCallable<void, SubscriptionStatus>(
         getFunctions(app),
-        "getSubscriptionStatus"
+        "getSubscriptionStatus",
       );
       const result = await getStatus();
 
@@ -369,7 +369,7 @@ export class SubscriptionService {
     } else if (!this.transferState.hasKey(SUB_STATUS_KEY)) {
       const getStatus = httpsCallable<void, SubscriptionStatus>(
         getFunctions(clientApp),
-        "getSubscriptionStatus"
+        "getSubscriptionStatus",
       );
       const result = await getStatus();
       this.subscriptionStatus.set(result.data);
@@ -445,7 +445,7 @@ export class AuthService {
 
   // Initialize signal synchronously with server-transferred state if available
   readonly currentUser = signal<SerializableUser | null>(
-    this.transferState.get(USER_STATE_KEY, null)
+    this.transferState.get(USER_STATE_KEY, null),
   );
 
   async init() {
@@ -507,7 +507,7 @@ export class PostService {
   private unsubscribePosts?: () => void;
 
   readonly postsSnap = signal<QuerySnapshot | null>(
-    this.restoreFromTransferState()
+    this.restoreFromTransferState(),
   );
 
   constructor() {
@@ -543,7 +543,7 @@ export class PostService {
           db,
           serializedSnapshot,
           (snapshot: QuerySnapshot) => this.postsSnap.set(snapshot),
-          (err) => console.error("Firestore resume error:", err)
+          (err) => console.error("Firestore resume error:", err),
         );
         return () => this.stopListening();
       }
@@ -604,7 +604,7 @@ export class MoviesService {
 
   // Use the extracted raw data as initial state for zero layout shift
   readonly movies = signal<ListMoviesData["movies"]>(
-    this.transferState.get(QUERY_KEY, null)?.data?.movies ?? []
+    this.transferState.get(QUERY_KEY, null)?.data?.movies ?? [],
   );
 
   constructor() {

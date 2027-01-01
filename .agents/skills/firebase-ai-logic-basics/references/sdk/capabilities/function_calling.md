@@ -5,7 +5,7 @@ See the
 guide for full details.
 
 Define functions that the model can request to execute to interact with external
-systems. Function calling (also called *tool use*) lets a Gemini model overcome
+systems. Function calling (also called _tool use_) lets a Gemini model overcome
 stale training data and its inability to query or modify external data: you
 describe your app's functions to the model, the model replies with structured
 arguments when it wants one called, your app executes the function, and you send
@@ -26,7 +26,7 @@ The round trip is the same on every platform:
    arguments.
 1. **Pass the declaration as a tool** when creating the model.
 1. **Send the prompt in a chat session** and inspect the response's
-   `functionCalls`. *The model never calls your function directly* — it returns
+   `functionCalls`. _The model never calls your function directly_ — it returns
    the function name plus structured arguments, and your app calls and runs the
    function.
 1. **Send a `FunctionResponse` part back to the model** (role `user`) containing
@@ -278,7 +278,12 @@ Declare the tool as a plain object with a `functionDeclarations` array (use the
 and send the `functionResponse` part(s) back in a single turn:
 
 ```javascript
-import { getAI, getGenerativeModel, GoogleAIBackend, Schema } from "firebase/ai";
+import {
+  getAI,
+  getGenerativeModel,
+  GoogleAIBackend,
+  Schema,
+} from "firebase/ai";
 
 // Step 1: the app-side function the model can ask you to run.
 async function fetchWeather({ city, date }) {
@@ -291,11 +296,16 @@ const fetchWeatherTool = {
   functionDeclarations: [
     {
       name: "fetchWeather",
-      description: "Get the weather conditions for a given city on a given date.",
+      description:
+        "Get the weather conditions for a given city on a given date.",
       parameters: Schema.object({
         properties: {
-          city: Schema.string({ description: "The city and state/country, e.g. Boston, MA" }),
-          date: Schema.string({ description: "The date to fetch weather for, in YYYY-MM-DD format" }),
+          city: Schema.string({
+            description: "The city and state/country, e.g. Boston, MA",
+          }),
+          date: Schema.string({
+            description: "The date to fetch weather for, in YYYY-MM-DD format",
+          }),
         },
       }),
     },
@@ -314,7 +324,9 @@ const model = getGenerativeModel(ai, {
 async function askWeather() {
   // Step 4: send the prompt in a chat session and run any requested call(s).
   const chat = model.startChat();
-  let result = await chat.sendMessage("What was the weather in Boston on October 17, 2024?");
+  let result = await chat.sendMessage(
+    "What was the weather in Boston on October 17, 2024?",
+  );
 
   const functionResponses = [];
   for (const call of result.response.functionCalls() ?? []) {
@@ -322,7 +334,11 @@ async function askWeather() {
       const functionResult = await fetchWeather(call.args);
       functionResponses.push({
         type: "functionResponse",
-        functionResponse: { id: call.id, name: call.name, response: functionResult },
+        functionResponse: {
+          id: call.id,
+          name: call.name,
+          response: functionResult,
+        },
       });
     }
   }

@@ -80,7 +80,7 @@ Future<String> generateText(String prompt) async {
   final googleAI = FirebaseAI.googleAI(
     useLimitedUseAppCheckTokens: true,
   );
-  
+
   // [AGENT] Replace '<latest_supported_model>' with the latest model applicable for the use case from https://firebase.google.com/docs/ai-logic/models.md.txt (do not use deprecated models)
   final model = googleAI.generativeModel(model: '<latest_supported_model>');
 
