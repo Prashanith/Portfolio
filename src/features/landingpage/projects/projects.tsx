@@ -60,7 +60,7 @@ function Projects() {
           );
         })}
         <div
-          className="glass-card  carousel-item relative my-10 flex aspect-square h-[7.5rem] flex-col items-center justify-center 
+          className="glass-card  carousel-item relative my-10 flex aspect-square h-30 flex-col items-center justify-center 
       rounded-2xl p-8  shadow-sm transition-all duration-150 hover:scale-105 hover:shadow-tertiary sm:h-32 sm:p-8 md:h-36 lg:h-40 xl:h-44 2xl:h-48"
         >
           <span>
