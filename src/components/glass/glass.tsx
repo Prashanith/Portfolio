@@ -1,5 +1,5 @@
 import { ReactNode } from "react";
-import './glass.css'
+import "./glass.css";
 import { IClassName } from "../../utils/IClassName";
 
 interface IGlass extends IClassName {
@@ -12,16 +12,16 @@ function Glass({ className = "", children }: IGlass) {
     <div className={`glass-card ${className}`}>
       {children}
       <svg className="absolute w-0 h-0">
-        <filter id='frost'>
+        <filter id="frost">
           <feTurbulence
-            type='fractalNoise'
-            baseFrequency='0.01 0.01'
+            type="fractalNoise"
+            baseFrequency="0.01 0.01"
             numOctaves={1}
             seed={5}
-            result='turbulence'
+            result="turbulence"
           />
-          <feGaussianBlur in='turbulence' stdDeviation={3} result='softMap' />
-          <feDisplacementMap in='SourceGraphic' in2='softMap' scale={150} />
+          <feGaussianBlur in="turbulence" stdDeviation={3} result="softMap" />
+          <feDisplacementMap in="SourceGraphic" in2="softMap" scale={150} />
         </filter>
       </svg>
       {/* <svg className="hidden">

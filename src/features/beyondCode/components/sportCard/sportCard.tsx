@@ -26,7 +26,9 @@ function SportCard({ title, description, image }: ISportCard) {
         className={` p-6 px-8 rounded-xl flex w-full flex-col items-start justify-start text-left lg:w-1/2`}
       >
         <h2 className={`boldText mb-4 bg-black`}>{title}</h2>
-        <p className={`whitespace-pre-line text-base bg-black`}>{description}</p>
+        <p className={`whitespace-pre-line text-base bg-black`}>
+          {description}
+        </p>
       </Animate>
     </Animate>
   );

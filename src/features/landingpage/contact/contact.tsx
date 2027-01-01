@@ -49,8 +49,8 @@ function Contact() {
   });
   return (
     <div
-      id='contact'
-      className='pagePadding flex items-center justify-center bg-opacity-50 bg-bgContact bg-center bg-no-repeat py-16 sm:py-28'
+      id="contact"
+      className="pagePadding flex items-center justify-center bg-opacity-50 bg-bgContact bg-center bg-no-repeat py-16 sm:py-28"
     >
       <Dialog
         title={content.contact_dialog_title}
@@ -61,38 +61,38 @@ function Contact() {
         setShowDialog={setShowDialog}
         showDialog={showDialog}
       />
-      <div className='flex w-[min(85vw,500px)] flex-col items-stretch justify-center rounded-xl text-center'>
-        <div className='relative flex h-[2.6rem] items-center justify-center rounded-t-2xl bg-black'>
-          <div className='absolute start-5 top-3 space-x-2'>
-            <span className='inline-block h-4 w-4 rounded-full bg-yellow-500'></span>
-            <span className='inline-block h-4 w-4 rounded-full bg-red-500'></span>
-            <span className='inline-block h-4 w-4 rounded-full bg-green-500'></span>
+      <div className="flex w-[min(85vw,500px)] flex-col items-stretch justify-center rounded-xl text-center">
+        <div className="relative flex h-[2.6rem] items-center justify-center rounded-t-2xl bg-black">
+          <div className="absolute start-5 top-3 space-x-2">
+            <span className="inline-block h-4 w-4 rounded-full bg-yellow-500"></span>
+            <span className="inline-block h-4 w-4 rounded-full bg-red-500"></span>
+            <span className="inline-block h-4 w-4 rounded-full bg-green-500"></span>
           </div>
-          <p className='absolute self-center '>{content.contact_title}</p>
+          <p className="absolute self-center ">{content.contact_title}</p>
         </div>
-        <div className='glass-card flex flex-col items-stretch gap-y-5 rounded-b-2xl rounded-t-none p-6 py-8 sm:px-8'>
+        <div className="glass-card flex flex-col items-stretch gap-y-5 rounded-b-2xl rounded-t-none p-6 py-8 sm:px-8">
           <motion.input
             initial={{ x: -120 }}
             whileInView={{ x: 0 }}
             transition={{ duration: Animation.delay }}
-            id='name'
-            name='name'
+            id="name"
+            name="name"
             placeholder={content.contact_form_name_placeholder}
-            type='text'
+            type="text"
             onChange={formik.handleChange}
             value={formik.values.name}
-            className='glass-card p-6'
+            className="glass-card p-6"
           />
           <motion.input
             initial={{ x: 120 }}
             whileInView={{ x: 0 }}
             transition={{ duration: Animation.delay }}
-            id='email'
-            name='email'
-            type='email'
+            id="email"
+            name="email"
+            type="email"
             placeholder={content.contact_form_email_placeholder}
             onChange={formik.handleChange}
-            className='glass-card p-6'
+            className="glass-card p-6"
             value={formik.values.email}
           />
 
@@ -100,12 +100,12 @@ function Contact() {
             initial={{ x: -120 }}
             whileInView={{ x: 0 }}
             transition={{ duration: Animation.delay }}
-            id='mobile'
-            name='mobile'
-            type='mobile'
+            id="mobile"
+            name="mobile"
+            type="mobile"
             placeholder={content.contact_form_mobile_placeholder}
             onChange={formik.handleChange}
-            className='glass-card p-6'
+            className="glass-card p-6"
             value={formik.values.mobile}
           />
 
@@ -113,12 +113,12 @@ function Contact() {
             initial={{ x: 120 }}
             whileInView={{ x: 0 }}
             transition={{ duration: Animation.delay }}
-            id='message'
-            name='message'
+            id="message"
+            name="message"
             value={formik.values.message}
             onChange={formik.handleChange}
             placeholder={content.contact_form_message_placeholder}
-            className='glass-card px-6 py-3'
+            className="glass-card px-6 py-3"
             rows={10}
           />
 
@@ -126,8 +126,8 @@ function Contact() {
             initial={{ x: -120 }}
             whileInView={{ x: 0 }}
             transition={{ duration: Animation.delay }}
-            type='submit'
-            className='normalBtn glass-card mt-4'
+            type="submit"
+            className="normalBtn glass-card mt-4"
             onClick={() => formik.handleSubmit()}
           >
             {content.contact_form_submit_button}

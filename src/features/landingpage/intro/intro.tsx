@@ -18,8 +18,7 @@ function Intro() {
 
   return (
     <div className="pagePadding flex h-[calc(100vh-70px)] flex-row items-center justify-between">
-      <Animate
-      >
+      <Animate>
         <p className="boldText">
           {content.intro_greeting}
           <br />
@@ -35,7 +34,7 @@ function Intro() {
             className="normalBtn glass-card mr-6"
             onClick={() =>
               download_resume(
-                "https://drive.google.com/file/d/1ip6L6Wn8IsgqVSNGY6cUTy3Tnc5TEUbG/view?usp=drive_link"
+                "https://drive.google.com/file/d/1ip6L6Wn8IsgqVSNGY6cUTy3Tnc5TEUbG/view?usp=drive_link",
               )
             }
           >

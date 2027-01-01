@@ -1,4 +1,4 @@
 export interface IClassName {
-  id?:string;
+  id?: string;
   className?: string;
 }

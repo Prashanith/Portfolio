@@ -4,7 +4,7 @@ function App() {
   return (
     <div className="h-screen w-full overflow-x-clip normalText">
       <ApplicationRouter />
-      <svg style={{ display: "none", zIndex:0 }}>
+      <svg style={{ display: "none", zIndex: 0 }}>
         <filter id="frost" x="0" y="0" width="100%" height="100%">
           <feTurbulence
             type="fractalNoise"

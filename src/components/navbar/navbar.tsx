@@ -28,7 +28,7 @@ function NavBar() {
   // const navigate = useNavigate();
   // const [showSideNav, toggleNav] = useState<boolean>(false);
   return (
-    <div className='pagePadding flex h-[70px] flex-row items-center justify-between text-tertiary'>
+    <div className="pagePadding flex h-[70px] flex-row items-center justify-between text-tertiary">
       <Logo />
 
       <NavigationDock />

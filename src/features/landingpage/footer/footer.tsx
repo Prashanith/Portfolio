@@ -134,9 +134,7 @@ function Footer() {
                 {content.footer_copyright_rights}
               </span>
 
-              <span className="block text-gray-300">
-                {content.footer_cta}
-              </span>
+              <span className="block text-gray-300">{content.footer_cta}</span>
             </div>
           </div>
         </div>

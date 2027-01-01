@@ -2,9 +2,7 @@ import Animate from "../animate/animate";
 
 function Logo() {
   return (
-    <Animate
-      className="flex flex-row items-center justify-center text-white"
-    >
+    <Animate className="flex flex-row items-center justify-center text-white">
       <span>
         <img src={"/logo/null.svg"} className="h-[20px]" />
       </span>
