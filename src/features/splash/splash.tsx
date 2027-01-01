@@ -11,7 +11,7 @@ function SplashScreen() {
     setTimeout(() => {
       route(AppRoutes.HOME);
     }, 2100);
-  }, []);
+  }, [route]);
 
   return (
     <Animate className='flex h-screen flex-row items-center justify-center bg-bgTheme bg-left-bottom'>

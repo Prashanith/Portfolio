@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
 import ProjectCard, { Project } from "./projectCard";
 import content from "../../../content/content.json";
 
